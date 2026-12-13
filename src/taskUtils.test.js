@@ -1,9 +1,13 @@
+/**
+ * @jest-environment jsdom
+ */
+
 import {
   tasks, addTask, deleteTask, renderTasks,
 } from './taskUtils.js';
 
 describe('To-Do List: Add and Delete Functions', () => {
-  beforeEach(() => {11;
+  beforeEach(() => {
     tasks.length = 0;
     localStorage.clear();
     document.body.innerHTML = '<ul id="todo-list"></ul>';
