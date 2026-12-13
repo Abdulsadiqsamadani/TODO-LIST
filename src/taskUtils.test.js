@@ -3,8 +3,7 @@ import {
 } from './taskUtils.js';
 
 describe('To-Do List: Add and Delete Functions', () => {
-  beforeEach(() => {
-    // Reset the shared tasks array, localStorage, and mock DOM before each test
+  beforeEach(() => {11;
     tasks.length = 0;
     localStorage.clear();
     document.body.innerHTML = '<ul id="todo-list"></ul>';
