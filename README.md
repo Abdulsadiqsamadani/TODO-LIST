@@ -100,11 +100,12 @@ Use code with caution.
 
 ### Run tests
 
-To check syntax validations and run code standard evaluation tasks: 
+To run the unit tests with Jest, run the following command:
 
-sh
+```sh
+npm test
+```
 
-npm run test
 
 Use code with caution.
 
