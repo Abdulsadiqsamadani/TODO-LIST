@@ -3,10 +3,10 @@
  */
 
 import {
-  tasks, addTask, deleteTask, renderTasks,
+  tasks, addTask, deleteTask, editTask, renderTasks,
 } from './taskUtils.js';
 
-describe('To-Do List: Add and Delete Functions', () => {
+describe('To-Do List: Add, Delete, and Edit Functions', () => {
   beforeEach(() => {
     tasks.length = 0;
     localStorage.clear();
@@ -75,6 +75,29 @@ describe('To-Do List: Add and Delete Functions', () => {
       const listItems = document.querySelectorAll('#todo-list li');
       expect(listItems).toHaveLength(1);
       expect(listItems[0].querySelector('.todo-text-input').value).toBe('Task 2');
+    });
+  });
+
+  describe('editTask', () => {
+    test('should update the task description in the array, localStorage, and DOM', () => {
+      addTask('Old description');
+      editTask(1, 'Updated description');
+      renderTasks();
+
+      expect(tasks[0].description).toBe('Updated description');
+
+      const storedTasks = JSON.parse(localStorage.getItem('todo-tasks'));
+      expect(storedTasks[0].description).toBe('Updated description');
+
+      const textInput = document.querySelector('#todo-list li .todo-text-input');
+      expect(textInput.value).toBe('Updated description');
+    });
+
+    test('should do nothing if task index does not exist', () => {
+      addTask('Original task');
+      editTask(99, 'New description');
+
+      expect(tasks[0].description).toBe('Original task');
     });
   });
 });
